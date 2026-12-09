@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">音量条屏蔽</string>
+    <string name="xposed_description">只隐藏 ColorOS / 一加按音量键时出现的音量条；可设置为仅在指定应用前台时屏蔽。</string>
+    <string name="ui_subtitle">只隐藏按音量键弹出的音量条，不改变音量。</string>
+
+    <string name="status_always">当前：始终屏蔽音量条</string>
+    <string name="status_no_target">当前：未选择应用，音量条不会被屏蔽</string>
+    <string name="status_only_target">当前：仅在「%1$s」前台时屏蔽</string>
+    <string name="status_global_disabled">当前：已被 adb 全局开关禁用</string>
+
+    <string name="only_target">仅在指定应用前台时屏蔽</string>
+    <string name="target_none">未选择应用</string>
+    <string name="target_selected">已选择：%1$s\n%2$s</string>
+    <string name="select_app">选择应用</string>
+    <string name="grant_write_settings">授予“修改系统设置”权限</string>
+    <string name="restart_systemui">重启系统界面</string>
+
+    <string name="restart_title">重启系统界面</string>
+    <string name="restart_message">系统界面会短暂重启，状态栏和导航栏会消失几秒。确定继续？</string>
+    <string name="restart_now">重启</string>
+    <string name="restarting">正在重启…</string>
+    <string name="restart_sent">已发送重启命令，系统界面会在几秒内恢复。</string>
+    <string name="restart_failed">重启失败：请确认已授予 Root 权限。</string>
+
+    <string name="write_failed_title">写入失败</string>
+    <string name="write_failed_message">无法写入设置。请授予“修改系统设置”权限，或允许本应用使用 Root。</string>
+    <string name="permission_page_unavailable">无法打开权限页面，请在系统设置中手动授予“修改系统设置”。</string>
+    <string name="target_saved_hint">已保存应用。打开“仅在指定应用前台时屏蔽”后生效。</string>
+
+    <string name="picker_title">选择应用</string>
+    <string name="search_hint">搜索应用名称或包名</string>
+    <string name="manual_package">手动输入包名</string>
+    <string name="manual_package_hint">com.example.app</string>
+    <string name="package_not_found">未找到该应用，请检查包名。</string>
+
+    <string name="help_text">默认“始终屏蔽”。打开“仅在指定应用前台时屏蔽”并选择应用后，只在该应用处于前台时屏蔽；切到其它应用或退出应用后，下一次按音量键会恢复显示。\n\n修改设置需要“修改系统设置”权限，或允许本应用使用 Root。重启系统界面按钮需要 Root。\n\nadb 全局开关（可选）：\nadb shell settings put global volume_bar_hider_enabled 0\n恢复：\nadb shell settings put global volume_bar_hider_enabled 1\n\n日志：\nadb logcat -s VolumeBarHider\n\n原理：模块在系统界面进程里只把 TYPE_VOLUME_OVERLAY（音量条窗口）设为透明、不可触摸、不可聚焦；音频服务没有被修改。</string>
+</resources>
